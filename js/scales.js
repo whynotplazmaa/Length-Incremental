@@ -1,9 +1,9 @@
 const scales = [
-    { name: "scale", mult: 1.1 },
-    { name: "super scale", mult: 1.3 },
-    { name: "mega scale", mult: 1.5 },
-    { name: "giga scale", mult: 1.9 },
-    { name: "hyper scale", mult: 3.1 },
+    { name: "scale", mult: 1.3 },
+    { name: "super scale", mult: 1.6 },
+    { name: "mega scale", mult: 2.0 },
+    { name: "giga scale", mult: 2.6 },
+    { name: "hyper scale", mult: 3.8 },
     { name: "ultra scale", mult: 6.0 },
     { name: "mega hyper scale", mult: 10 },
     { name: "ultra mega scale", mult: 15 }
@@ -20,7 +20,8 @@ const softcaps = [
 
 function scaleAmount(amount, starts) {
     let x = new Decimal(amount);
-    for (let i = 0; i < starts.length && i < scales.length; i++) {
+    const len = Math.min(starts.length, scales.length);
+    for (let i = len - 1; i >= 0; i--) {
         if (starts[i] != null && x.gt(starts[i])) {
             const s = new Decimal(starts[i]);
             x = x.div(s).pow(scales[i].mult).mul(s);

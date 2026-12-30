@@ -24,10 +24,17 @@
             </div>
         </div>
         <div id="tab-main" class="tabContent active">
-            <button id="rankBtn">
-                <span class="btnTitle"><span id="rankScale"></span>Rank <span id="rankDisplay">0</span></span>
-                <span class="btnDesc">Cost <span id="rankUpCost">0 meters</span></span>
-            </button>
+            <div id="rankRow">
+                <button id="rankBtn">
+                    <span class="btnTitle"><span id="rankScale"></span>Rank <span id="rankDisplay">0</span></span>
+                    <span class="btnDesc">Cost <span id="rankUpCost">0 meters</span></span>
+                </button>
+                <button id="tierBtn" disabled>
+                    <span class="btnTitle"><span id="tierScale"></span>Tier <span id="tierDisplay">0</span></span>
+                    <span class="btnDesc">Requires Rank <span id="tierReqDisplay">4</span></span>
+                    <span class="btnDesc"><span id="tierMultDisplay">1.00</span>x &rarr; <span id="tierNextMultDisplay">1.50</span>x size gain</span>
+                </button>
+            </div>
             <div id="upgs"></div>
         </div>
         <div id="tab-settings" class="tabContent">

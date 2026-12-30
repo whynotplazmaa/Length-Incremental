@@ -8,7 +8,14 @@ body {
 [hidden] {
   display: none !important;
 }
-#rankBtn, #pullBtn {
+#rankRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#rankBtn, #tierBtn, #pullBtn {
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
@@ -32,13 +39,13 @@ body {
   font-size: 12px;
   color: #ccc;
 }
-#rankBtn:hover, #pullBtn:hover {
+#rankBtn:hover, #tierBtn:hover, #pullBtn:hover {
   background: #444;
 }
-#rankBtn:active, #pullBtn:active {
+#rankBtn:active, #tierBtn:active, #pullBtn:active {
   background: #555;
 }
-#rankBtn:disabled, #pullBtn:disabled {
+#rankBtn:disabled, #tierBtn:disabled, #pullBtn:disabled {
   background: #111;
   cursor: default;
 }

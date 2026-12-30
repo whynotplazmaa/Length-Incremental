@@ -19,6 +19,8 @@ function doPull() {
     size = new Decimal("0");
     rankAmt = 0;
     rankUpCost = getRankCost(0);
+    tierAmt = 0;
+    tierReq = getTierReq(0);
     perSec = new Decimal("1");
     for (const upg of upgrades) {
         upg.bought = 0;
