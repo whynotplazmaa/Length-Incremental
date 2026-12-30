@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/npm/break_infinity.js@2"></script>
+        <script src="js/frdc.js" defer></script>
+        <script src="js/scales.js" defer></script>
+        <script src="js/main.js" defer></script>
+        <script src="js/upgrades.js" defer></script>
+        <script src="js/pull.js" defer></script>
+        <script src="js/tabs.js" defer></script>
+        <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="tabs"></div>
+        <div id="currencies">
+            <div class="currency">
+                <span class="currencyAmt" id="sizeDisplay">0.00 meters</span>
+                <span class="currencyRate">+<span id="perSecDisplay">1.00 meters</span>/s</span>
+            </div>
+            <div class="currency" id="pullCurrency" hidden>
+                <span class="currencyAmt" id="pullDisplay">0 Pulls</span>
+                <span class="currencyRate"><span id="pullBuff">1.00</span>x size gain</span>
+            </div>
+        </div>
+        <div id="tab-main" class="tabContent active">
+            <button id="rankBtn">
+                <span class="btnTitle"><span id="rankScale"></span>Rank <span id="rankDisplay">0</span></span>
+                <span class="btnDesc">Cost <span id="rankUpCost">0 meters</span></span>
+            </button>
+            <div id="upgs"></div>
+        </div>
+        <div id="tab-settings" class="tabContent">
+            <p>This game is heavily inspired by Incremental Mass Rewritten <hyperlink>
+                <a href="https://mrredshark77.github.io/incremental-mass-rewritten/">Here!</a>
+                
+            </hyperlink></p>
+        </div>
+        <div id="tab-pull" class="tabContent">
+            <h1>Pull</h1>
+            <button id="pullBtn">
+                <span class="btnTitle">Pull</span>
+                <span class="btnDesc">Reset for +<span id="pullGain">0</span> Pulls</span>
+            </button>
+        </div>
+        <div class="vl"></div>
+    </body>
+</html>
