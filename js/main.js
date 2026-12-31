@@ -61,21 +61,13 @@ function getTierMult(t) {
 
 let lastTime = performance.now();
 let loopStarted = false;
+let loopId = null;
 let size = new Decimal("0");
 let perSec = new Decimal("1");
 let rankAmt = 0;
 let rankUpCost = new Decimal("0");
 let tierAmt = 0;
 let tierReq = getTierReq(0);
-function saveGame() {
-    localStorage.setItem("size", size.toString());
-    localStorage.setItem("rank", rankAmt);
-    localStorage.setItem("rankUpCost", rankUpCost.toString());
-    localStorage.setItem("tier", tierAmt);
-    localStorage.setItem("perSec", perSec.toString());
-    localStorage.setItem("time", Date.now());
-    localStorage.setItem("units", JSON.stringify(UNITS));
-}
 
 function formatNum(num, decimals = 2) {
     if (num.lt(1000)) {
@@ -120,14 +112,29 @@ function updateDisplay() {
     document.getElementById("tierBtn").disabled = new Decimal(rankAmt).lt(tierReq);
     updatePullDisplay();
 }
+function startGameLoop() {
+    if (!loopStarted) {
+        loopStarted = true;
+        lastTime = performance.now();
+        loopId = requestAnimationFrame(gameLoop);
+    }
+}
+function stopGameLoop() {
+    if (loopId !== null) {
+        cancelAnimationFrame(loopId);
+        loopId = null;
+    }
+    loopStarted = false;
+}
 function gameLoop(currentTime) {
-    let dt = (currentTime - lastTime) / 1000;
+    if (!loopStarted) return;
+    let dt = Math.max(0, (currentTime - lastTime) / 1000);
     lastTime = currentTime;
     const effectivePerSec = getEffectivePerSec();
     size = size.add(effectivePerSec.mul(dt));
     document.getElementById("sizeDisplay").textContent = formatSize(size);
     checkRanks();
-    requestAnimationFrame(gameLoop);
+    loopId = requestAnimationFrame(gameLoop);
 }
 function doTierUp() {
     if (new Decimal(rankAmt).lt(tierReq)) return;
@@ -153,11 +160,7 @@ document.getElementById("rankBtn").addEventListener("click", () => {
         updateDisplay();
         saveGame();
         checkRanks();
-        if (!loopStarted) {
-            loopStarted = true;
-            lastTime = performance.now();
-            requestAnimationFrame(gameLoop);
-        }
+        startGameLoop();
     }
 });
 document.getElementById("tierBtn").addEventListener("click", doTierUp);
